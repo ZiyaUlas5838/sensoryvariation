@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim • sensoryvariation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #050508;
+      color: #e0e0e0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(ellipse at 20% 30%, rgba(120, 40, 200, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(0, 150, 255, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(30, 10, 60, 0.3) 0%, transparent 70%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .wave-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      z-index: -1;
+      opacity: 0.35;
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%237b2cbf' fill-opacity='0.4' d='M0,160L48,170.7C96,181,192,203,288,197.3C384,192,480,160,576,165.3C672,171,768,213,864,218.7C960,224,1056,192,1152,165.3C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+      background-size: 50% 100%;
+      animation: waveMove 12s linear infinite;
+    }
+
+    .wave:nth-child(2) {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2300b4d8' fill-opacity='0.3' d='M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,208C672,213,768,203,864,181.3C960,160,1056,128,1152,128C1248,128,1344,160,1392,176L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+      animation: waveMove 18s linear infinite reverse;
+      opacity: 0.6;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(5,5,8,0.92), transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #fff, #c77dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      margin-left: 32px;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: #c77dff;
+    }
+
+    .page-hero {
+      padding: 160px 40px 50px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #ffffff 20%, #c77dff 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-hero p {
+      color: #888;
+      font-size: 1.1rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 40px 100px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .contact-card:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(199, 125, 255, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .contact-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .contact-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #eee;
+    }
+
+    .contact-card p {
+      color: #777;
+      font-size: 0.95rem;
+    }
+
+    .form-section {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: 20px;
+    }
+
+    .form-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: #eee;
+    }
+
+    .form-section > p {
+      color: #777;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #eee;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #7b2cbf;
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #7b2cbf, #5a189a);
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(123, 44, 191, 0.35);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(123, 44, 191, 0.55);
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 30px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px 40px;
+      color: #555;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    footer a {
+      color: #888;
+      text-decoration: none;
+      margin: 0 12px;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #c77dff;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 18px 20px;
+      }
+      nav {
+        display: none;
+      }
+      .page-hero, .content {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .form-section {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  
+  <div class="wave-container">
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">sensoryvariation</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="about.html">Hakkında</a>
+      <a href="contact.html" class="active">İletişim</a>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <h1>İletişim</h1>
+    <p>İşbirliği, sorular veya sadece merhaba demek için buradayız.</p>
+  </div>
+
+  <div class="content">
+    <div class="contact-grid">
+      <a href="https://www.youtube.com/@SensoryVariationMusic" target="_blank" class="contact-card">
+        <span class="contact-icon">▶</span>
+        <h3>YouTube</h3>
+        <p>@SensoryVariationMusic</p>
+      </a>
+      <a href="https://linktr.ee/sensoryvariation" target="_blank" class="contact-card">
+        <span class="contact-icon">♪</span>
+        <h3>Spotify & Apple</h3>
+        <p>Tüm platformlar</p>
+      </a>
+      <a href="https://linktr.ee/sensoryvariation" target="_blank" class="contact-card">
+        <span class="contact-icon">◎</span>
+        <h3>Instagram / TikTok</h3>
+        <p>linktr.ee/sensoryvariation</p>
+      </a>
+    </div>
+
+    <div class="form-section">
+      <h2>Mesaj Gönder</h2>
+      <p>İşbirliği teklifleri, dinleyici yorumları veya genel sorular için formu kullanabilirsin.</p>
+      
+      <form onsubmit="event.preventDefault(); alert('Mesajın alındı kral! (Bu demo form, gerçek backend yok)');">
+        <div class="form-group">
+          <label for="name">Adın</label>
+          <input type="text" id="name" name="name" placeholder="Adın soyadın" required>
+        </div>
+        <div class="form-group">
+          <label for="email">E-posta</label>
+          <input type="email" id="email" name="email" placeholder="ornek@mail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Konu</label>
+          <input type="text" id="subject" name="subject" placeholder="İşbirliği, soru, geri bildirim...">
+        </div>
+        <div class="form-group">
+          <label for="message">Mesajın</label>
+          <textarea id="message" name="message" placeholder="Ne demek istiyorsun?" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Gönder</button>
+      </form>
+
+      <p class="note">Not: Bu form şu an demo amaçlıdır. Gerçek e-posta entegrasyonu için backend gerekir.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div style="margin-bottom: 20px;">
+      <a href="https://www.youtube.com/@SensoryVariationMusic" target="_blank">YouTube</a>
+      <a href="https://linktr.ee/sensoryvariation" target="_blank">Spotify</a>
+      <a href="https://linktr.ee/sensoryvariation" target="_blank">Instagram</a>
+      <a href="https://linktr.ee/sensoryvariation" target="_blank">TikTok</a>
+    </div>
+    <p>© 2026 SensoryVariationMusic. All rights reserved.</p>
+  </footer>
+</body>
+</html>
