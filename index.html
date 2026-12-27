@@ -1,68 +1,41 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="SensoryVariation. Sadece Sustum. Bağımsız müzik projesi.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="SensoryVariation — Sadece Sustum.">
 <title>SensoryVariation — Sadece Sustum</title>
 <style>
-:root{color-scheme:dark;--bg:#090909;--fg:#f3f1ed;--muted:#96938f;--line:rgba(255,255,255,.13);--accent:#c7a989}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1180px,calc(100% - 64px));margin:auto}
-header{height:88px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:14px;letter-spacing:.24em;font-weight:700;text-transform:uppercase}
-.logo span{color:var(--accent)}
-.navlinks{display:flex;gap:32px;color:#aaa6a0;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.navlinks a{transition:color .2s}.navlinks a:hover{color:#fff}
-main{min-height:calc(100vh - 160px)}
-.intro{padding:70px 0 34px;display:flex;justify-content:space-between;align-items:end}
-.kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
-.intro p{margin:12px 0 0;color:var(--muted);font-size:13px;letter-spacing:.04em}
-.release{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);min-height:530px;border:1px solid var(--line);background:#10100f}
-.art{position:relative;overflow:hidden;min-height:530px;background:radial-gradient(ellipse at 52% 42%,rgba(185,151,119,.22),transparent 23%),radial-gradient(ellipse at 48% 80%,rgba(105,83,68,.22),transparent 44%),linear-gradient(145deg,#292521 0%,#141312 46%,#090909 100%)}
-.art:before{content:"";position:absolute;width:58%;aspect-ratio:1;border:1px solid rgba(220,197,171,.25);border-radius:50%;left:21%;top:16%;box-shadow:0 0 0 26px rgba(255,255,255,.012),0 0 0 52px rgba(255,255,255,.012),0 0 90px rgba(190,154,120,.09)}
-.art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 45%),repeating-linear-gradient(115deg,transparent 0 3px,rgba(255,255,255,.012) 4px,transparent 5px)}
-.artword{position:absolute;z-index:1;left:8%;bottom:8%;font-size:clamp(44px,7vw,94px);line-height:.85;letter-spacing:-.075em;font-weight:700;color:rgba(245,239,231,.9)}
-.artword small{display:block;font-size:10px;letter-spacing:.34em;font-weight:400;margin-top:18px;color:var(--accent)}
-.details{padding:clamp(32px,5vw,70px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.number{font-size:10px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
-h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.075em;line-height:.94;margin:24px 0 18px;font-weight:600}
-.desc{max-width:370px;color:#aaa6a0;font-size:14px;line-height:1.9}
-.listen{margin-top:38px;display:inline-flex;align-items:center;gap:18px;border-bottom:1px solid var(--accent);padding:0 0 13px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:gap .2s}
-.listen:hover{gap:26px}
-.play{width:34px;height:34px;border:1px solid rgba(199,169,137,.65);border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:11px}
-.bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 0 26px;color:#77736e;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-.bottom a{color:#b6b0a8}.bottom a:hover{color:#fff}
-footer{border-top:1px solid var(--line);padding:24px 0;color:#77736e;font-size:10px;letter-spacing:.08em}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:760px){.wrap{width:calc(100% - 36px)}header{height:72px}.navlinks{gap:16px;font-size:10px}.intro{padding:48px 0 24px}.release{grid-template-columns:1fr}.art{min-height:360px}.details{padding:38px 30px 44px}.bottom{align-items:flex-start;gap:16px;flex-direction:column}}
-@media(max-width:420px){.logo{font-size:12px;letter-spacing:.17em}.navlinks{gap:11px}.navlinks a{font-size:9px}.art{min-height:300px}.artword{font-size:54px}}
+:root{color-scheme:dark;--bg:#0b0b0b;--fg:#f3f1ed;--muted:#a19d97;--line:#292724;--accent:#c9aa8c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 64px));margin:auto}
+header{height:86px;border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:36px;height:36px;border:1px solid #5a4c40;border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:11px;letter-spacing:-.08em;font-weight:700}.brandname{font-size:12px;letter-spacing:.23em;font-weight:700}.links{display:flex;gap:30px;color:#aaa59e;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.links a:hover{color:white}
+main{padding:64px 0 58px}.eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.heading p{margin:0;color:var(--muted);font-size:13px;letter-spacing:.04em}
+.feature{display:grid;grid-template-columns:1.12fr .88fr;min-height:490px;border:1px solid var(--line);background:#11100f}
+.player{min-width:0;background:#050505;display:flex;align-items:center}.player iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.info{padding:clamp(32px,5vw,68px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.index{font-size:10px;letter-spacing:.25em;color:var(--accent)}h1{font-size:clamp(44px,6vw,78px);line-height:.92;letter-spacing:-.075em;font-weight:600;margin:25px 0 20px}
+.copy{max-width:360px;color:#aaa59e;font-size:14px;line-height:1.9;margin:0}
+.watch{margin-top:36px;display:inline-flex;align-items:center;gap:14px;border-bottom:1px solid var(--accent);padding-bottom:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;transition:gap .2s}.watch:hover{gap:22px}.play{width:32px;height:32px;border:1px solid #92785f;color:var(--accent);border-radius:50%;display:grid;place-items:center;font-size:10px}
+.signature{display:flex;justify-content:space-between;gap:20px;padding:28px 0;color:#77736e;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.signature a{color:#c2bbb2}.signature a:hover{color:#fff}
+footer{border-top:1px solid var(--line);padding:23px 0;color:#706c66;font-size:10px;letter-spacing:.1em}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}header{height:72px}.links{gap:16px;font-size:9px}.brandname{font-size:10px;letter-spacing:.16em}.mark{width:32px;height:32px}main{padding:44px 0 30px}.heading{display:block}.heading p{margin-top:10px}.feature{grid-template-columns:1fr}.player{min-height:0}.info{padding:38px 30px 44px}.signature{flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-</head>
+</style></head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="index.html">SENSORY<span>VARIATION</span></a>
-<nav class="navlinks" aria-label="Ana menü"><a href="about.html">Hakkında</a><a href="contact.html">Bağlantılar</a></nav>
+<a class="brand" href="index.html" aria-label="SensoryVariation ana sayfa"><span class="mark">SV</span><span class="brandname">SENSORYVARIATION</span></a>
+<nav class="links" aria-label="Ana menü"><a href="about.html">Hakkında</a><a href="contact.html">Bağlantılar</a></nav>
 </div></header>
 <main class="wrap">
-<section class="intro"><div><div class="kicker">Öne çıkan yayın</div><p>Bağımsız müzik · SensoryVariation</p></div></section>
-<section class="release" aria-labelledby="track-title">
-<div class="art" role="img" aria-label="Sadece Sustum için koyu tonlarda soyut kapak tasarımı"><div class="artword">SADECE<br>SUSTUM<small>SENSORYVARIATION · SINGLE</small></div></div>
-<div class="details">
-<div class="number">01 / Yeni yayın</div>
-<h1 id="track-title">Sadece<br>Sustum.</h1>
-<p class="desc">Bazı cümleler söylenmeden kalır. Bu parça, geriye kalan sessizliğin sesi.</p>
-<a class="listen" href="https://www.youtube.com/results?search_query=SensoryVariation+Sadece+Sustum" target="_blank" rel="noopener noreferrer"><span class="play">▶</span> YouTube'da dinle <span aria-hidden="true">↗</span></a>
-</div>
+<div class="heading"><div><div class="eyebrow">Öne çıkan parça</div><p>SensoryVariation · Tekli</p></div></div>
+<section class="feature" aria-labelledby="track-title">
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/HuqYlX2_nj8?rel=0" title="SensoryVariation - Sadece Sustum" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="info"><div class="index">01 / SENSORYVARIATION</div><h1 id="track-title">Sadece<br>Sustum.</h1><p class="copy">Bazı cümleler söylenmeden kalır. Bu parça, geriye kalan sessizliğin sesi.</p><a class="watch" href="https://www.youtube.com/watch?v=HuqYlX2_nj8" target="_blank" rel="noopener noreferrer"><span class="play">▶</span>YouTube'da aç ↗</a></div>
 </section>
-<div class="bottom"><span>Kendi sözlerim. Kendi dünyam. Kendi müziğim.</span><a href="https://www.youtube.com/@SensoryVariationMusic" target="_blank" rel="noopener noreferrer">YouTube kanalı ↗</a></div>
+<div class="signature"><span>Kendi sözlerim. Kendi dünyam. Kendi müziğim.</span><a href="https://www.youtube.com/@SensoryVariationMusic" target="_blank" rel="noopener noreferrer">YouTube kanalı ↗</a></div>
 </main>
 <footer><div class="wrap foot"><span>© 2026 SENSORYVARIATION</span><span>Independent music project</span></div></footer>
-</body>
-</html>
+</body></html>
